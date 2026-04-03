@@ -1,0 +1,113 @@
+body {
+    background: #1e1e2f;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #ff7f50;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    grid-template-rows: repeat(3, 120px);
+    gap: 10px;
+    position: relative;
+    margin: 0 auto 20px auto;
+}
+
+.cell {
+    background: #2c2c3e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.cell:hover {
+    background: #3e3e5c;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #ff7f50;
+    color: #fff;
+}
+
+#status {
+    margin-bottom: 10px;
+}
+
+#line {
+    position: absolute;
+    height: 5px;
+    background: #00ffcc;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+    display: none;
+    transition: all 0.5s ease;
+} 
+
+/* Animate X and O */
+.cell.x {
+    color: #ff7f50; /* Orange for X */
+    transform: scale(0);
+    animation: pop 0.3s forwards;
+}
+
+.cell.o {
+    color: #00ffff; /* Light Blue for O */
+    transform: scale(0);
+    animation: pop 0.3s forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+#player-turn {
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.5s ease;
+    padding: 0 10px;
+    border-radius: 5px;
+}
+
+/* Turn colors */
+.turn-x {
+    color: #ff7f50; /* Orange for X */
+    background: rgba(255, 127, 80, 0.2);
+    transform: scale(1.2);
+}
+
+.turn-o {
+    color: #00ffff; /* Light Blue for O */
+    background: rgba(0, 255, 255, 0.2);
+    transform: scale(1.2);
+}
+
+/* Animate back to normal */
+#player-turn:not(.turn-x):not(.turn-o) {
+    transform: scale(1);
+    background: transparent;
+}
